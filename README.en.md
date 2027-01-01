@@ -1,10 +1,21 @@
-# VELORA Web · Beta 2 · Public edition
+<h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Web · Blood 3.0 · Beta 2"></h1>
 
-**[Download Beta 2](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/VELORA-Web-1.0.0-beta.2.zip)** · [Website](https://velora-audio.afoothaven64.chatgpt.site/) · [한국어](README.md) · [Notices](NOTICES.md) · [SHA-256](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/SHA256SUMS.txt)
+<p align="center">
+  <strong>Switch between original and processed audio in the tab you’re listening to.</strong><br>
+  Start at Balanced 100% in Chrome or Edge. No driver required.
+</p>
 
-> Use **VELORA Web** for one browser tab or [VELORA Desktop](https://github.com/treer138/VELORA-Desktop) for system-wide Windows audio. Enable one at a time to avoid processing the same audio twice.
+<p align="center">
+  <a href="https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/VELORA-Web-1.0.0-beta.2.zip"><strong>Download extension</strong></a>　·　<a href="#installation-and-updates">Setup</a>　·　<a href="https://velora-audio.afoothaven64.chatgpt.site/">Website</a>　·　<a href="https://github.com/treer138/VELORA-Web/releases/tag/v1.0.0-beta.2">Release &amp; SHA-256</a>　·　<a href="README.md">한국어</a>
+</p>
 
-Start playback in a supported HTTPS tab and press **자동 보정** for Balanced at 100%. Press **원음** to return to the original. The Korean interface keeps fine controls under **소리 설정**. No driver is required.
+<p align="center">
+  <a href="docs/images/velora-web.png"><img src="docs/images/velora-web.png" width="35%" alt="Tab controls"></a> <a href="docs/images/settings.png"><img src="docs/images/settings.png" width="29%" alt="Sound settings"></a> <a href="docs/images/blind-test.png"><img src="docs/images/blind-test.png" width="31%" alt="Blind comparison"></a>
+</p>
+
+Press **자동 보정** to hear the effect and **원음** to switch back. Adjust strength in **소리 설정** or try **블라인드 비교** to hear the same passage twice without knowing which version is playing. The controls are in Korean.
+
+For Windows system audio, use [VELORA Desktop](https://github.com/treer138/VELORA-Desktop). Run one processor at a time to avoid applying the effect twice.
 
 ## What changed
 
@@ -21,3 +32,5 @@ Since Beta 1, the public extension omits bundled model-specific AutoEq results a
 Unzip the extension, enable Developer mode in Chrome, Edge or ego lite, and load the folder containing manifest.json. Use the extension subfolder if you downloaded the full repository. When upgrading, back up the existing folder, replace its contents in place, reload the extension and refresh your media tabs. The ID is unchanged. Browser build 3.0.0 corresponds to 1.0.0-beta.2. Half-step tone values round to whole dB.
 
 The extension processes audio locally. Automatic start is optional per site. Optional notifications check the website once a day. Protected media and embedded players may be unsupported. Other apps are outside the extension's scope. Avoid running the desktop processor at the same time.
+
+[Notices](NOTICES.md) · [SHA-256](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/SHA256SUMS.txt)
