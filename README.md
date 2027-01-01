@@ -1,8 +1,10 @@
-# VELORA Web · Beta 2
+# VELORA Web · Beta 2 · 공개판
 
 **재생 탭에서 자동 보정을 한 번 누르세요.** 데스크톱판과 같은 Blood 3.0 엔진이 브라우저 안에서 소리를 다듬습니다. 드라이버 설치 없이 Balanced 100%로 시작합니다.
 
-**[Beta 2 설치 ZIP](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/VELORA-Web-1.0.0-beta.2.zip)**　·　[홈페이지](https://velora-audio.afoothaven64.chatgpt.site/)　·　[설치와 업데이트](#시작하기)　·　[배포 자료와 출처](NOTICES.md)　·　[English](README.en.md)
+**[Beta 2 설치 ZIP](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/VELORA-Web-1.0.0-beta.2.zip)**　·　[홈페이지](https://velora-audio.afoothaven64.chatgpt.site/)　·　[설치와 업데이트](#시작하기)　·　[배포 자료와 출처](NOTICES.md)　·　[English](README.en.md) · [SHA-256](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/SHA256SUMS.txt)
+
+> 브라우저 탭 한 개만 보정하려면 **VELORA Web**을 사용하세요. Windows 전체 소리를 보정하려면 [VELORA Desktop](https://github.com/treer138/VELORA-Desktop)을 사용하세요. 같은 소리에 보정이 두 번 걸리지 않도록 한 번에 한 제품만 켜세요.
 
 <p align="center"><img src="docs/images/velora-web.png" width="340" alt="자동 보정과 원음 전환, 세 가지 음색 슬라이더가 있는 팝업 예시"></p>
 

@@ -1,6 +1,8 @@
-# VELORA Web · Beta 2
+# VELORA Web · Beta 2 · Public edition
 
-**[Download Beta 2](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/VELORA-Web-1.0.0-beta.2.zip)** · [Website](https://velora-audio.afoothaven64.chatgpt.site/) · [한국어](README.md) · [Notices](NOTICES.md)
+**[Download Beta 2](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/VELORA-Web-1.0.0-beta.2.zip)** · [Website](https://velora-audio.afoothaven64.chatgpt.site/) · [한국어](README.md) · [Notices](NOTICES.md) · [SHA-256](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/SHA256SUMS.txt)
+
+> Use **VELORA Web** for one browser tab or [VELORA Desktop](https://github.com/treer138/VELORA-Desktop) for system-wide Windows audio. Enable one at a time to avoid processing the same audio twice.
 
 Start playback in a supported HTTPS tab and press **자동 보정** for Balanced at 100%. Press **원음** to return to the original. The Korean interface keeps fine controls under **소리 설정**. No driver is required.
 
