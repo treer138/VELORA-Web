@@ -1,6 +1,10 @@
 <h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Web · Blood 3.0 · Beta 2"></h1>
 
 <p align="center">
+  <a href="LICENSE"><img src="docs/license.svg" width="156" height="24" alt="Apache License 2.0"></a>
+</p>
+
+<p align="center">
   <strong>음악이 흐르는 탭에서 원음과 보정음을 한 번에 전환하세요.</strong><br>
   Chrome과 Edge에서 드라이버 없이 작동합니다. 처음에는 Balanced 100%로 시작합니다.
 </p>
@@ -62,6 +66,8 @@ Windows 전체 소리에는 [VELORA Desktop](https://github.com/treer138/VELORA-
 
 선택한 탭에서 activeTab과 scripting으로 오디오를 연결합니다. 다른 앱의 소리는 처리하지 않습니다. 보호된 영상과 외부 삽입 플레이어는 지원이 제한됩니다. storage에는 설정, 불러온 필터, 자동 시작 사이트와 알림 상태를 저장합니다. 선택한 사이트에서만 자동 시작 권한을 요청합니다. 버전 알림을 켜면 alarms로 하루 한 번 홈페이지의 버전 파일을 확인합니다. 오디오와 기기 이름은 외부로 전송하지 않습니다. 내보낸 사용자 프리셋에는 필터 값이 포함되므로 공유 전에 원본 자료의 이용 조건을 확인하세요.
 
-[구성 요소 및 출처](NOTICES.md) · [엔진 빌드 및 검증](dsp/README.md)
+[엔진 빌드 및 검증](dsp/README.md) · [SHA-256](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/SHA256SUMS.txt)
 
-[배포 자료와 출처](NOTICES.md) · [SHA-256](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/SHA256SUMS.txt)
+## 라이선스
+
+VELORA Web은 [Apache License 2.0](LICENSE)으로 배포합니다. 외부 구성 요소에는 각 라이선스가 적용됩니다. 자세한 내용은 [구성 요소와 출처](NOTICES.md)에서 확인하세요.

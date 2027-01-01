@@ -1,6 +1,10 @@
 <h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Web · Blood 3.0 · Beta 2"></h1>
 
 <p align="center">
+  <a href="LICENSE"><img src="docs/license.svg" width="156" height="24" alt="Apache License 2.0"></a>
+</p>
+
+<p align="center">
   <strong>Switch between original and processed audio in the tab you’re listening to.</strong><br>
   Start at Balanced 100% in Chrome or Edge. No driver required.
 </p>
@@ -33,4 +37,8 @@ Unzip the extension, enable Developer mode in Chrome, Edge or ego lite, and load
 
 The extension processes audio locally. Automatic start is optional per site. Optional notifications check the website once a day. Protected media and embedded players may be unsupported. Other apps are outside the extension's scope. Avoid running the desktop processor at the same time.
 
-[Notices](NOTICES.md) · [SHA-256](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/SHA256SUMS.txt)
+[SHA-256](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/SHA256SUMS.txt)
+
+## License
+
+VELORA Web is licensed under the [Apache License 2.0](LICENSE). Third-party components retain their own licenses. See [notices and sources](NOTICES.md).

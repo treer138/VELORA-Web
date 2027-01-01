@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="24" viewBox="0 0 156 24" role="img" aria-label="License: Apache 2.0">
+  <title>License: Apache 2.0</title>
+  <defs>
+    <linearGradient id="accent">
+      <stop stop-color="#c1acff"/>
+      <stop offset="1" stop-color="#79e8e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="156" height="24" rx="6" fill="#262538"/>
+  <path d="M68 0H150Q156 0 156 6V18Q156 24 150 24H68Z" fill="url(#accent)"/>
+  <g font-family="Verdana,Arial,sans-serif" font-size="12" text-anchor="middle">
+    <text x="34" y="16.5" fill="#fff">License</text>
+    <text x="112" y="16.5" fill="#161525" font-weight="bold">Apache 2.0</text>
+  </g>
+</svg>
