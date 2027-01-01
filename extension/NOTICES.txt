@@ -1,4 +1,4 @@
-VELORA Web 1.0.0 Beta 2
+VELORA Web 1.0.0 Beta 3
 
 VELORA Web은 Apache License 2.0으로 배포합니다. 전문은 LICENSE에 있습니다.
 외부 구성 요소에는 해당 라이선스가 적용됩니다. 엔진에 관한 고지는 LICENSE-DSP.txt와 출처.txt를 참고하세요.
