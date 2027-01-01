@@ -5,7 +5,7 @@
  if(!pattern||window!==top||globalThis.veloraSession)return;
  globalThis.veloraSession=true;
  const autoKey=VeloraSites.key(pattern);
- const defaults={tone:[0,0,0],[autoKey]:false},sources=new WeakMap(),failed=new WeakMap();
+ const defaults={mix3:null,tone:[0,0,0],[autoKey]:false},sources=new WeakMap(),failed=new WeakMap();
  let prefs={...defaults},loaded=false,choice=null,current,ctx,module,busy=false,stamp=0,label='',via='browser',note='',lastScan=0;
  let hiddenPage=false;
  // Keep only the current page's media identity in memory. Seeking, opening
@@ -21,8 +21,8 @@
  }
  const eligible=()=>!hiddenPage&&loaded&&(prefs[autoKey]||choice!==null);
  const studio=()=>choice!=='original';
- const device=()=>Velora.route(Velora.defaults(),label);
- const options=()=>Velora.tuned(device(),prefs.tone);
+ const device=()=>{const d=Mix.clean(prefs.mix3).device;return d==='auto'?Velora.route(Velora.defaults(),label):{soundDevice:d,resolution:'manual'}};
+ const options=()=>({...Mix.clean(prefs.mix3,prefs.tone),device:device().soundDevice});
  const detector=Velora.detector((name,source)=>{label=name;via=source;current?.fx.port.postMessage(options())});
  function player(){
   // Prefer an audible player, then keep the current one when sizes are equal.
@@ -104,7 +104,7 @@
   const valid=()=>token===stamp&&eligible()&&studio()&&v===player()&&!unsupported(v);
   try{
    if(!ctx){
-    ctx=new AudioContext({latencyHint:'interactive'});
+    ctx=new AudioContext({latencyHint:'interactive',sampleRate:48000});
     ctx.addEventListener('statechange',sync);
    }
    if(ctx.state!=='running'){resume();return}
@@ -125,7 +125,7 @@
    current={v,src,fx,delay,dry,wet};
    const record=current;fx=null;
    record.fx.onprocessorerror=()=>{if(current===record){retry(v);detach();sync()}};
-   record.fx.port.onmessage=e=>{if(current===record){record.stats=e.data;failed.delete(v)}};
+   record.fx.port.onmessage=null;failed.delete(v);
    record.fx.port.postMessage(options());
    src.disconnect();src.connect(delay).connect(dry).connect(ctx.destination);
    src.connect(record.fx).connect(wet).connect(ctx.destination);
@@ -167,11 +167,11 @@
  }
  function status(){
   if(choice==='original'&&prefs[autoKey]&&selectedAt!==mediaKey())sync();
-  const s=device(),d=current?.stats;
+  const s=device();
   const mode=!eligible()?'idle':!studio()?'original':
    !current||ctx?.state!=='running'?'waiting':'studio';
   return {mode,note,label,via,device:s.soundDevice,resolution:s.resolution,
-   model:s.soundStudio.models[s.soundDevice]||'',rate:d?.rate||0,input:d?.input||0};
+   rate:ctx?.sampleRate||0};
  }
  function choose(next){
   if(!['original','studio'].includes(next))return;
@@ -189,7 +189,7 @@
  });
  chrome.storage.onChanged.addListener((changes,area)=>{
   if(area!=='local')return;
-  if(!changes.tone&&!changes[autoKey])return;
+  if(!changes.mix3&&!changes.tone&&!changes[autoKey])return;
   for(const k in defaults)if(changes[k])prefs[k]=changes[k].newValue??defaults[k];
   if(changes[autoKey]){choice=null;fade()}
   current?.fx.port.postMessage(options());sync();

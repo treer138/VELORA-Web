@@ -2,7 +2,7 @@
  'use strict';
  const $=id=>document.getElementById(id),S=VeloraSites;
  const bars=['low','mid','high'].map($),outputs=document.querySelectorAll('.velora output');
- let tab,pattern='',info,connecting=false,pending=0,checking=true,repairAfter=0;
+ let mix=Mix.clean(),tab,pattern='',info,connecting=false,pending=0,checking=true,repairAfter=0;
  const err=msg=>$('error').textContent=msg;
  function screen(){
   const mode=info?.mode||'idle',restoring=mode==='idle'&&$('siteAuto').checked;
@@ -17,7 +17,7 @@
    mode==='original'?($('siteAuto').checked?'이 영상만 원음 · 다음 영상은 자동 보정':'원음으로 듣고 있어요.'):mode==='idle'?'자동 보정을 누르면 이 탭에서 시작합니다.':
    info.note||(mode==='studio'?'자동 보정 중':'재생을 기다리고 있어요.');
   const names={laptop:'내장 스피커',speaker:'스피커',headphone:'헤드폰',earbud:'이어폰'};
-  $('profile').textContent=active?(info.model||(info.resolution==='type'?names[info.device]:'기본 기기 설정')):'';
+  $('profile').textContent=active?(info.model||(['type','manual'].includes(info.resolution)?names[info.device] : '기본 기기 설정'))+' · '+Mix.names[mix.preset]+' '+mix.strength+'%':'';
  }
  async function query(mode){
   if(!pattern||connecting)return;
@@ -77,12 +77,13 @@
  }
  function update(){
   paint();
-  chrome.storage.local.set({tone:bars.map(b=>b.valueAsNumber)}).catch(()=>err('EQ를 저장하지 못했습니다.'));
+  mix.tone=bars.map(b=>b.valueAsNumber);
+  chrome.storage.local.set({tone:mix.tone,mix3:mix}).catch(()=>err('EQ를 저장하지 못했습니다.'));
  }
  async function init(){
   [tab]=await chrome.tabs.query({active:true,currentWindow:true});
   pattern=S.pattern(tab?.url);
-  const {tone}=await chrome.storage.local.get({tone:[0,0,0]});
+  const old=await chrome.storage.local.get(['mix3','tone']);mix=Mix.clean(old.mix3,old.tone);const tone=mix.tone;
   bars.forEach((b,i)=>{b.value=Number.isFinite(tone?.[i])?tone[i]:0;b.disabled=false;b.oninput=update});
   paint();$('reset').disabled=false;
   $('reset').onclick=()=>{for(const b of bars)b.value=0;update()};

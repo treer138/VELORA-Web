@@ -1,7 +1,7 @@
 // A saved rule is scoped to one HTTPS hostname. Never store the page URL or media URL.
 globalThis.VeloraSites=(()=>{
  'use strict';
- const files=['audio-presets.js','audio-controls.js','route.js','sites.js','session.js'];
+ const files=['mix.js','route.js','sites.js','session.js'];
  const prefix='autoSite:';
  function pattern(url){
   try{

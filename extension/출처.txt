@@ -1,30 +1,9 @@
-VELORA Web 1.0.0-beta.1  /  Studio
+VELORA Web Beta 2 · 오디오 처리와 출처
 
-Studio는 재생 중 대역별 에너지와 순간적인 변화를 따라 강한 성분을 완화하고 약한 디테일, 저음 배음, 좌우 공간감을 조절합니다. 보정 전후의 가중 에너지를 비교해 음량 차이를 줄입니다. 제거된 음원 정보의 복원이나 개인별 청력 측정을 보장하지 않습니다. 촬영, 녹음, 콘텐츠 종류를 분류하는 모델은 사용하지 않습니다.
-
-기기 보정
-• Beta 1은 기기 유형만 구분합니다. 외부 모델별 보정값과 측정 그래프를 포함하지 않습니다.
-
-공간감과 음색
-• Bill Gardner와 Keith Martin, MIT Media Laboratory, 1994. KEMAR 수평 20°, 30°, 45°, 60° 자료에서 좌우 귀의 전달 차이를 계산해 헤드폰과 이어폰에서 반대쪽 소리 일부를 섞습니다.
-https://sound.media.mit.edu/resources/KEMAR.html
-• Eloi Moliner, Jussi Rämö, Vesa Välimäki, DAFx 2020. 저음 배음과 타격음을 구분해 다룬 가상 저음 연구를 참고했습니다. Studio는 저역 필터와 신호 변화량에 따른 배음 조절로 단순화했습니다.
-https://www.dafx.de/paper-archive/details/N5OM2dbtKMdBf5TGSQUW-Q
-• W3C Audio EQ Cookbook의 피킹 필터 수식과 DAFx 2023의 파형 처리 연구를 참고했습니다.
-https://www.w3.org/TR/audio-eq-cookbook/
-https://www.dafx.de/paper-archive/2023/DAFx23_paper_61.pdf
-
-KEMAR 저작권 표시는 LICENSE-KEMAR.txt에 있습니다. LICENSE-AutoEq.txt는 구버전의 출처를 알리기 위해 남긴 고지입니다.
-
-2.1 엔진
-• Blood로 작성한 실시간 신호 처리와 비교용 음량 측정을 WebAssembly로 빌드해 확장에 포함합니다. 브라우저 연결과 사용자 화면은 JavaScript가 담당합니다. Blood 관련 고지는 LICENSE-Blood.txt에 있습니다.
-• 자동 보정 중에는 기존 신호 처리 순서를 유지합니다. 원음 상태가 3초간 지속되면 보정 연산을 멈추며 복귀 시 이전 지연 신호를 비우고 재시작합니다.
-• 72개 필터로 좌우 채널의 에너지를 함께 추적합니다. 주변 대역보다 두드러지는 공진과 중저음이 다른 대역을 가리는 정도에 따라 보정량을 제한합니다.
-• 저역의 빠른 변화와 지속음을 구분하고 파형 처리의 왜곡을 줄이기 위해 1차 원시함수 기반 안티앨리어싱(ADAA)을 사용합니다. 기기별 배음 강도와 공간 보정량은 다릅니다.
-• 입력 신호가 작으면 저·고역을 조금 보완합니다. 사용자의 실제 청취 음압이나 시스템 볼륨을 측정하지 않습니다. KEMAR 기반 공간 처리는 개인별 귀 측정이 아닙니다.
-• 자동 음량 보정 뒤에 90, 750, 7500 Hz 사용자 EQ를 적용하고, 4배 보간으로 샘플 사이의 피크를 추정해 좌우 출력을 함께 제한합니다. 이 검출기는 인증된 계측기가 아닙니다. 선행 처리 시간은 약 3ms이며 브라우저와 출력 장치의 지연은 별도입니다.
-• 블라인드 비교는 K 가중 에너지를 기준으로 재생 음량을 맞춘 개인 선호도 비교입니다. 공인 청취 평가나 개인별 청력 측정이 아닙니다.
-• 제품 설명과 논문을 참고한 자체 구현입니다. 외부 업체의 플러그인을 포함하지 않습니다.
-https://www.fabfilter.com/help/pro-q/using/spectral-dynamics
-https://www.fabfilter.com/help/pro-l/using/oversampling
+Blood 3.0은 VELORA 공개 데스크톱판 1.0.0-beta.1의 C DSP를 Zig 0.13.0에 포함된 Clang과 wasm-ld로 WebAssembly로 빌드했습니다. 원본 엔진 헤더와 웹 어댑터는 https://github.com/treer138/VELORA-Web/tree/main/dsp 에 있습니다. 코어의 Apache License 2.0 전문은 LICENSE-DSP.txt에 있습니다.
+48 kHz K 가중치 계수는 ITU-R BS.1770, 필터 설계는 W3C Audio EQ Cookbook을 참고했습니다. 음량 보상은 정식 LUFS 측정기가 아닙니다.
 https://www.itu.int/rec/R-REC-BS.1770
+https://www.w3.org/TR/audio-eq-cookbook/
+
+기기 유형만 사용하며 모델별 측정표, AutoEq 사전 계산값, SoundGuys 그래프, KEMAR 응답, 구형 컴파일 모듈, 음원과 드라이버는 포함하지 않습니다. 직접 불러온 EQ는 로컬 설정으로 저장됩니다. 저장한 프리셋에는 필터 수치가 포함될 수 있으니 공유 전 권리를 확인하세요.
+새 파형 아이콘은 이 버전에서 도형으로 제작했습니다. 표기된 제품명은 호환성 설명용입니다.
