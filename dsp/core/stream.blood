@@ -1,0 +1,62 @@
+namespace core
+// Two preallocated banks. A replacement warms its delay line, then fades in over 20 ms.
+// Host settings [1408..1466): strength, cues, auto, low/mid/high, gain, width, preamp,
+// band count and 12 x (type,hz,db,q). Marker at 1466. No allocations in the sample loop.
+@export("v4_process")
+pub fn process(mut audio:[f32],mut s:[f64],device:i32,preset:i32) -> i32 {
+    if s.len()!=1472 || audio.len()>1024 || audio.len()%2!=0 || device<1 || device>4 || preset<0 || preset>6 { return -1 }
+    if s[1466]==0.0 { s[1408]=100.0; s[1409]=15.0; s[1410]=1.0; s[1466]=1.0 }
+    for i in 1408u64..1466u64 { if !(s[i]>= -24000.0 && s[i]<=24000.0) { return -2 } }
+    if s[1408]<0.0 || s[1408]>200.0 || s[1409]<0.0 || s[1409]>15.0 || s[1417]<0.0 || s[1417]>12.0 { return -2 }
+    for i in 1411u64..1414u64 { if s[i].abs()>3.0 {return -2} }
+    if s[1414]< -24.0 || s[1414]>0.0 || s[1415].abs()>50.0 || s[1416]< -24.0 || s[1416]>0.0 {return -2}
+    for j in 0..s[1417].to_u64() {
+        let k=1418+j*4
+        if s[k]<0.0 || s[k]>2.0 || s[k+1]<20.0 || s[k+1]>20000.0 || s[k+2]< -12.0 || s[k+2]>9.0 || s[k+3]<0.2 || s[k+3]>12.0 { return -2 }
+    }
+    let active=s[1467].to_u64()
+    let other=704-active
+    if s[1468]==0.0 {
+        let change=s[active+143]!=device.to_f64() || s[active+144]!=preset.to_f64()
+        for i in 0..58u64 { if s[active+640+i]!=s[1408+i] {change=true} }
+        if change {
+            let bank=active
+            if s[active+143]!=0.0 { bank=other; s[1468]=1.0 }
+            for i in 0..58u64 { s[bank+640+i]=s[1408+i] }
+            tune(mut s[bank..bank+704],device,preset)
+        }
+    }
+    let tmp=[0.0f32;1024]
+    if s[1468]>0.0 {
+        for j in 0..audio.len() { tmp[j]=audio[j] }
+    }
+    let d=s[active+143].to_i32()
+    let p=s[active+144].to_i32()
+    if render(mut audio,mut s[active..active+704],d,p)!=1 { return -3 }
+    if s[1468]>0.0 {
+        let nd=s[other+143].to_i32()
+        let np=s[other+144].to_i32()
+        if render(mut tmp[0..audio.len()],mut s[other..other+704],nd,np)!=1 { return -3 }
+        for j in 0..audio.len()/2 {
+            let t=((s[1468]-144.0)/960.0).max(0.0).min(1.0).to_f32()
+            for c in 0..2u64 {
+                let i=j*2+c
+                audio[i]+=t*(tmp[i]-audio[i])
+            }
+            s[1468]+=1.0
+        }
+        if s[1468]>1104.0 { s[1468]=0.0; s[1467]=other.to_f64() }
+    }
+    1
+}
+
+@export("v4_energy")
+pub fn energy(audio:[f32],mut s:[f64]) -> f64 {
+    if audio.len()%2!=0 || s.len()!=1472 { return -1.0 }
+    if s[143]==0.0 { tune(mut s[0..704],1,5) }
+    let total:f64=0.0
+    for i in 0..audio.len()/2 {
+        total+=meter(mut s,11,audio[2*i].to_f64(),audio[2*i+1].to_f64())
+    }
+    total
+}

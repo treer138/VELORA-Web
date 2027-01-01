@@ -1,4 +1,6 @@
-<h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Web · Blood 3.0 · Beta 2"></h1>
+<h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Web · Blood 4.0 · Beta 3"></h1>
+
+Beta 3는 기존 확장 ID를 유지합니다. 설치 폴더를 백업한 뒤 같은 경로에서 업데이트하세요.
 
 <p align="center">
   <a href="LICENSE"><img src="docs/license.svg" width="156" height="24" alt="Apache License 2.0"></a>
@@ -10,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/VELORA-Web-1.0.0-beta.2.zip"><strong>웹 확장 다운로드</strong></a>　·　<a href="#시작하기">설치 안내</a>　·　<a href="https://velora-audio.afoothaven64.chatgpt.site/">홈페이지</a>　·　<a href="https://github.com/treer138/VELORA-Web/releases/tag/v1.0.0-beta.2">릴리스와 체크섬</a>　·　<a href="README.en.md">English</a>
+  <a href="https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.3/VELORA-Web-1.0.0-beta.3.zip"><strong>웹 확장 다운로드</strong></a>　·　<a href="#시작하기">설치 안내</a>　·　<a href="https://velora-audio.afoothaven64.chatgpt.site/">홈페이지</a>　·　<a href="https://github.com/treer138/VELORA-Web/releases/tag/v1.0.0-beta.3">릴리스와 체크섬</a>　·　<a href="README.en.md">English</a>
 </p>
 
 <p align="center">
@@ -21,7 +23,7 @@
 
 Windows 전체 소리에는 [VELORA Desktop](https://github.com/treer138/VELORA-Desktop)을 사용하세요. 같은 소리가 두 번 보정되지 않도록 한 번에 한 제품만 켜세요.
 
-## Beta 2에서 달라진 점
+## Beta 3에서 달라진 점
 
 | 원하는 작업 | 사용하는 기능 |
 | --- | --- |
@@ -32,9 +34,9 @@ Windows 전체 소리에는 [VELORA Desktop](https://github.com/treer138/VELORA-
 
 ### 모델별 EQ는 어떻게 되나요?
 
-외부 측정 자료의 재배포 권한을 확인하지 못해 **Beta 1부터 AutoEq 사전 계산값과 SoundGuys 측정 그래프 기반의 모델별 EQ를 기본 제공하지 않습니다.** 자동 감지는 기기 유형을 구분합니다. 모델 이름에 맞춘 보정을 원한다면 Beta 2에서 직접 사용할 수 있는 EQ 파일을 불러오세요.
+외부 측정 자료의 재배포 권한을 확인하지 못해 **Beta 1부터 AutoEq 사전 계산값과 SoundGuys 측정 그래프 기반의 모델별 EQ를 기본 제공하지 않습니다.** 자동 감지는 기기 유형을 구분합니다. 모델 이름에 맞춘 보정을 원한다면 Beta 3에서 직접 사용할 수 있는 EQ 파일을 불러오세요.
 
-엔진도 바뀌었습니다. Blood 3.0에서는 이전 72대역 분석과 KEMAR 응답 기반 처리를 새 필터와 공간 처리로 대체했습니다. 홈페이지 그래프의 72개 막대는 합성 시험 신호의 주파수별 결과입니다. [변경 이유와 구성 요소](NOTICES.md)
+Blood 4.0은 공개판 3.0의 음향 처리를 Blood 언어로 옮겼습니다. 프리셋을 바꾸면 새 필터를 준비한 뒤 20ms에 걸쳐 전환합니다. [빌드 및 검증](dsp/README.md)
 
 ## 시작하기
 
@@ -42,7 +44,7 @@ Windows 전체 소리에는 [VELORA Desktop](https://github.com/treer138/VELORA-
 2. 개발자 모드를 켜고 **압축해제된 확장 프로그램 로드**에서 manifest.json이 있는 폴더를 선택합니다. 저장소 전체를 받은 경우 [extension](extension/)을 선택합니다.
 3. HTTPS 탭에서 재생을 시작하고 **자동 보정**을 누릅니다. **원음**과 번갈아 들으며 저음·중음·고음을 조절하세요. 원음 상태를 3초 유지하면 보정 연산이 멈춥니다.
 
-기존 사용자는 설치 폴더를 백업한 뒤 같은 경로에서 파일을 교체하고 확장과 재생 탭을 새로고침하세요. 확장 ID를 유지하며 브라우저에 표시되는 내부 번호는 3.0.0, 공개 버전은 1.0.0-beta.2입니다. 기존 0.5 dB 단위의 음색 값은 정수 dB로 반올림됩니다. 데스크톱판과 동시에 사용하면 보정이 겹칩니다.
+기존 사용자는 설치 폴더를 백업한 뒤 같은 경로에서 파일을 교체하고 확장과 재생 탭을 새로고침하세요. 확장 ID를 유지하며 브라우저에 표시되는 내부 번호는 4.0.0, 공개 버전은 1.0.0-beta.3입니다. 기존 0.5 dB 단위의 음색 값은 정수 dB로 반올림됩니다. 데스크톱판과 동시에 사용하면 보정이 겹칩니다.
 
 ## 내 음악으로 블라인드 비교
 
@@ -66,7 +68,7 @@ Windows 전체 소리에는 [VELORA Desktop](https://github.com/treer138/VELORA-
 
 선택한 탭에서 activeTab과 scripting으로 오디오를 연결합니다. 다른 앱의 소리는 처리하지 않습니다. 보호된 영상과 외부 삽입 플레이어는 지원이 제한됩니다. storage에는 설정, 불러온 필터, 자동 시작 사이트와 알림 상태를 저장합니다. 선택한 사이트에서만 자동 시작 권한을 요청합니다. 버전 알림을 켜면 alarms로 하루 한 번 홈페이지의 버전 파일을 확인합니다. 오디오와 기기 이름은 외부로 전송하지 않습니다. 내보낸 사용자 프리셋에는 필터 값이 포함되므로 공유 전에 원본 자료의 이용 조건을 확인하세요.
 
-[엔진 빌드 및 검증](dsp/README.md) · [SHA-256](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/SHA256SUMS.txt)
+[엔진 빌드 및 검증](dsp/README.md) · [SHA-256](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.3/SHA256SUMS.txt)
 
 ## 라이선스
 

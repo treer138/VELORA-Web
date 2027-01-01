@@ -1,68 +1,70 @@
-// Blood 3.0 stereo adapter. One fixed memory per processor, no frame messaging.
+// Blood 4.0 public preview, 48 kHz stereo.
 class VeloraEngine {
- constructor(mod,rate){
-  if(rate!==48000)throw Error('48 kHz required');
-  let bytes;
-  const env={pow:Math.pow,sin:Math.sin,cos:Math.cos,tanh:Math.tanh,log10:Math.log10,
-   fmax:Math.max,fmin:Math.min,fmaxf:Math.max,fminf:Math.min,
-   round:x=>x<0?-Math.round(-x):Math.round(x),
-   memcmp:(a,b,n)=>{for(let i=0;i<n;i++)if(bytes[a+i]!==bytes[b+i])return bytes[a+i]-bytes[b+i];return 0}};
-  const ex=this.ex=new WebAssembly.Instance(mod,{env}).exports;
-  bytes=new Uint8Array(ex.memory.buffer);
-  this.data=new Float32Array(bytes.buffer,ex.buffer(),1024);
-  ex.reset();
- }
- configure(o){
-  const {ex}=this;
-  const mode=['speaker','laptop','earbud','headphone'].indexOf(o.device)+1||1;
-  ex.beginEQ(o.eq?.preamp||0);
-  for(const b of o.eq?.bands||[])ex.band(...b);
-  ex.config(mode,o.preset,o.strength,o.cues,o.automatic,...o.tone,o.gain,o.width);
- }
- energy(buffer){
-  const l=buffer.getChannelData(0),r=buffer.getChannelData(1);
-  this.ex.clearMeter();
-  let total=0;
-  for(let i=0;i<l.length;i+=512){
-   const n=Math.min(512,l.length-i);
-   for(let j=0;j<n;j++){this.data[2*j]=l[i+j];this.data[2*j+1]=r[i+j]}
-   total=this.ex.energy(n);
+  constructor(mod,rate) {
+    if(rate!==48000)throw Error('48 kHz required');
+    const e=this.e=new WebAssembly.Instance(mod).exports;
+    e.__wasm_call_ctors?.();
+    this.ptr=e.blood_alloc(4096,16);
+    this.state=e.blood_alloc(1472*8,16);
+    if(!this.ptr||!this.state)throw Error('Allocation failed');
+    this.a=new Float32Array(e.memory.buffer,this.ptr,1024);
+    this.s=new Float64Array(e.memory.buffer,this.state,1472);
+    this.s.fill(0);
   }
-  return total/l.length;
- }
+  configure(o) {
+    this.device=typeof o.device==='number'?o.device:Math.max(1,['','speaker','laptop','earbud','headphone'].indexOf(o.device));
+    this.preset=o.preset??0;
+    const eq=this.preset===6?o.eq:null;
+    this.s.fill(0,1408,1466);
+    this.s.set([o.strength??100,o.cues??15,o.automatic??1,...(o.tone??[0,0,0]),o.gain??0,o.width??0,eq?.preamp??0,eq?.bands.length??0],1408);
+    if(eq)for(let i=0;i<Math.min(12,eq.bands.length);i++)this.s.set(eq.bands[i],1418+4*i);
+    this.s[1466]=1;
+  }
+  render(n) {
+    return this.e.v4_process(this.ptr,n*2,this.state,1472,this.device,this.preset)===1;
+  }
+  energy(buffer) {
+    this.s.fill(0);
+    const l=buffer.getChannelData(0),r=buffer.getChannelData(1);
+    let total=0;
+    for(let i=0;i<l.length;i+=512){
+      const n=Math.min(512,l.length-i);
+      for(let j=0;j<n;j++){this.a[2*j]=l[i+j];this.a[2*j+1]=r[i+j]}
+      total+=this.e.v4_energy(this.ptr,2*n,this.state,1472);
+    }
+    return total/l.length;
+  }
 }
 globalThis.VeloraEngine=VeloraEngine;
 if(typeof registerProcessor==='function'){
- class Velora3 extends AudioWorkletProcessor {
-  constructor({processorOptions:o}){
-   super();
-   this.core=new VeloraEngine(o.mod,sampleRate);
-   this.core.configure(this.options=o);
-   this.port.onmessage=({data:m})=>{
-    if(m.shutdown){this.stopped=true;return}
-    if(typeof m.sleep==='boolean'){
-     if(!m.sleep&&this.sleeping){this.core.ex.reset();this.core.configure(this.options)}
-     this.sleeping=m.sleep;
-    }else this.core.configure(this.options=m);
-   };
-   this.port.postMessage({ready:true,delay:144,rate:sampleRate});
+ class Blood4 extends AudioWorkletProcessor {
+  constructor({processorOptions:o}) {
+    super();
+    this.fx=new VeloraEngine(o.mod,sampleRate);
+    this.fx.configure(o);
+    if(!this.fx.render(0))throw Error('Invalid settings');
+    this.port.onmessage=({data:m})=>{
+      if(m.shutdown)this.stopped=true;
+      else if(typeof m.sleep==='boolean'){
+        if(!m.sleep&&this.sleeping){this.fx.s.fill(0,0,1408);this.fx.s.fill(0,1467)}
+        this.sleeping=m.sleep;
+      }else this.fx.configure(m);
+    };
+    this.port.postMessage({ready:true,delay:144,rate:sampleRate});
   }
-  process(inputs,outputs){
-   if(this.stopped)return false;
-   const dst=outputs[0];
-   if(this.sleeping||!dst?.[1])return true;
-   const l=inputs[0]?.[0],r=inputs[0]?.[1]||l,a=this.core.data;
-   for(let off=0;off<dst[0].length;off+=512){
-    const n=Math.min(512,dst[0].length-off);
-    if(l)for(let j=0;j<n;j++){
-     const x=l[off+j],y=r[off+j];
-     a[2*j]=Number.isFinite(x)?x:0;a[2*j+1]=Number.isFinite(y)?y:0;
-    }else a.fill(0,0,n*2);
-    this.core.ex.render(n);
-    for(let j=0;j<n;j++){dst[0][off+j]=a[2*j];dst[1][off+j]=a[2*j+1]}
-   }
-   return true;
+  process(inputs,outputs) {
+    if(this.stopped)return false;
+    if(this.sleeping)return true;
+    const left=outputs[0][0],right=outputs[0][1],l=inputs[0]?.[0],r=inputs[0]?.[1]||l,a=this.fx.a;
+    if(!left||!right)return false;
+    for(let offset=0;offset<left.length;offset+=512){
+      const n=Math.min(512,left.length-offset);
+      for(let i=0;i<n;i++){a[2*i]=l?.[offset+i]??0;a[2*i+1]=r?.[offset+i]??0}
+      if(!this.fx.render(n))throw Error('DSP fault');
+      for(let i=0;i<n;i++){left[offset+i]=a[2*i];right[offset+i]=a[2*i+1]}
+    }
+    return true;
   }
  }
- registerProcessor('velora-studio',Velora3);
+ registerProcessor('velora-studio',Blood4);
 }

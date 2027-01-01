@@ -1,4 +1,6 @@
-<h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Web · Blood 3.0 · Beta 2"></h1>
+<h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Web · Blood 4.0 · Beta 3"></h1>
+
+Beta 3 uses the same extension ID. Reload the existing installation.
 
 <p align="center">
   <a href="LICENSE"><img src="docs/license.svg" width="156" height="24" alt="Apache License 2.0"></a>
@@ -10,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/VELORA-Web-1.0.0-beta.2.zip"><strong>Download extension</strong></a>　·　<a href="#installation-and-updates">Setup</a>　·　<a href="https://velora-audio.afoothaven64.chatgpt.site/">Website</a>　·　<a href="https://github.com/treer138/VELORA-Web/releases/tag/v1.0.0-beta.2">Release &amp; SHA-256</a>　·　<a href="README.md">한국어</a>
+  <a href="https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.3/VELORA-Web-1.0.0-beta.3.zip"><strong>Download extension</strong></a>　·　<a href="#installation-and-updates">Setup</a>　·　<a href="https://velora-audio.afoothaven64.chatgpt.site/">Website</a>　·　<a href="https://github.com/treer138/VELORA-Web/releases/tag/v1.0.0-beta.3">Release &amp; SHA-256</a>　·　<a href="README.md">한국어</a>
 </p>
 
 <p align="center">
@@ -23,7 +25,7 @@ For Windows system audio, use [VELORA Desktop](https://github.com/treer138/VELOR
 
 ## What changed
 
-- The web extension now runs the desktop Blood 3.0 DSP at 48 kHz stereo. Its filters and spatial processing replace the earlier 72-band analysis and KEMAR response. The 72 bars on the website show test frequencies.
+- Blood 4.0 is a Blood-language port of the public DSP. New filter states warm up before a 20 ms crossfade. See [build and checks](dsp/README.md).
 - **소리 설정** offers six presets, 0–200% strength, output level, stereo width, level matching, four effects and a manual device-type override.
 - **블라인드 비교** plays up to the first 20 seconds of a local mono or stereo file in randomized order. It compares the original to Balanced at 100% with neutral tone controls. Use a file at least one second long and no larger than 80 MB. Results disappear when the tab closes.
 
@@ -33,11 +35,11 @@ Since Beta 1, the public extension omits bundled model-specific AutoEq results a
 
 ## Installation and updates
 
-Unzip the extension, enable Developer mode in Chrome, Edge or ego lite, and load the folder containing manifest.json. Use the extension subfolder if you downloaded the full repository. When upgrading, back up the existing folder, replace its contents in place, reload the extension and refresh your media tabs. The ID is unchanged. Browser build 3.0.0 corresponds to 1.0.0-beta.2. Half-step tone values round to whole dB.
+Unzip the extension, enable Developer mode in Chrome, Edge or ego lite, and load the folder containing manifest.json. Use the extension subfolder if you downloaded the full repository. When upgrading, back up the existing folder, replace its contents in place, reload the extension and refresh your media tabs. The ID is unchanged. Browser build 4.0.0 corresponds to 1.0.0-beta.3. Half-step tone values round to whole dB.
 
 The extension processes audio locally. Automatic start is optional per site. Optional notifications check the website once a day. Protected media and embedded players may be unsupported. Other apps are outside the extension's scope. Avoid running the desktop processor at the same time.
 
-[SHA-256](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.2/SHA256SUMS.txt)
+[SHA-256](https://github.com/treer138/VELORA-Web/releases/download/v1.0.0-beta.3/SHA256SUMS.txt)
 
 ## License
 

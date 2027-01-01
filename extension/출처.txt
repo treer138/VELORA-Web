@@ -1,6 +1,6 @@
-VELORA Web Beta 2 · 오디오 처리와 출처
+VELORA Web · Beta 3 · Blood 4.0
 
-Blood 3.0은 VELORA 공개 데스크톱판 1.0.0-beta.1의 C DSP를 Zig 0.13.0에 포함된 Clang과 wasm-ld로 WebAssembly로 빌드했습니다. 원본 엔진 헤더와 웹 어댑터는 https://github.com/treer138/VELORA-Web/tree/main/dsp 에 있습니다. 코어의 Apache License 2.0 전문은 LICENSE-DSP.txt에 있습니다.
+공개판 3.0 DSP를 Blood 0.0.30으로 이식하고 프리셋 전환을 변경했습니다. WebAssembly 빌드에 Zig 0.13.0 도구를 사용했습니다.
 48 kHz K 가중치 계수는 ITU-R BS.1770, 필터 설계는 W3C Audio EQ Cookbook을 참고했습니다. 음량 보상은 정식 LUFS 측정기가 아닙니다.
 https://www.itu.int/rec/R-REC-BS.1770
 https://www.w3.org/TR/audio-eq-cookbook/

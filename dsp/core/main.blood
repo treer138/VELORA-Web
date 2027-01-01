@@ -1,0 +1,141 @@
+namespace core
+
+// VELORA 4.0 public experiment. 48k stereo. Derived from VELORA public DSP 3 (Apache-2.0).
+// Fixed per-stream state. 0..134: 15 biquads, 140..199: detectors, 200..487: delay.
+fn coeff(mut s: [f64], i:u64, a:f64,b:f64,c:f64,d:f64,e:f64) {
+    let k=i*9
+    s[k]=a
+    s[k+1]=b
+    s[k+2]=c
+    s[k+3]=d
+    s[k+4]=e
+}
+fn bell(mut s:[f64],i:u64,hz:f64,q:f64,db:f64) {
+    let w=6.283185307179586*hz/48000.0
+    let a=10.0f64.pow(db/40.0)
+    let t=w.sin()/(2.0*q)
+    let z=1.0/(1.0+t/a)
+    let b= -2.0*w.cos()*z
+    coeff(mut s,i,(1.0+t*a)*z,b,(1.0-t*a)*z,b,(1.0-t/a)*z)
+}
+fn band(mut s:[f64],i:u64,hz:f64,q:f64) {
+    let w=6.283185307179586*hz/48000.0
+    let t=w.sin()/(2.0*q)
+    let z=1.0/(1.0+t)
+    coeff(mut s,i,t*z,0.0,-t*z,-2.0*w.cos()*z,(1.0-t)*z)
+}
+@inline(always) fn filter(mut s:[f64],i:u64,ch:u64,x:f64) -> f64 {
+    let k=i*9
+    let j=k+5+ch*2
+    let y=s[k]*x+s[j]
+    s[j]=s[k+1]*x-s[k+3]*y+s[j+1]
+    s[j+1]=s[k+2]*x-s[k+4]*y+1e-24
+    y
+}
+@inline(always) fn meter(mut s:[f64],i:u64,l:f64,r:f64) -> f64 {
+    let a=filter(mut s,i,0,l)
+    let b=filter(mut s,i,1,r)
+    let x=filter(mut s,i+1,0,a)
+    let y=filter(mut s,i+1,1,b)
+    x*x+y*y
+}
+@inline(always) fn onset(mut s:[f64],i:u64,x:f64) -> f64 {
+    s[i]+=0.006*(x.abs()-s[i])
+    s[i+1]+=0.00038*(x.abs()-s[i+1])
+    ((s[i]-1.25*s[i+1])/(0.002+s[i])).max(0.0)
+}
+fn tune(mut s:[f64],device:i32,preset:i32) {
+    for i in 0..640u64 { s[i]=0.0 }
+    s[140]=1.0
+    s[141]=1.0
+    s[142]=1.0
+    s[143]=device.to_f64()
+    s[144]=preset.to_f64()
+    for i in 0..2u64 {
+        coeff(mut s,11+i*2,1.53512485958697,-2.69169618940638,1.19839281085285,-1.69065929318241,0.73248077421585)
+        coeff(mut s,12+i*2,1.0,-2.0,1.0,-1.99004745483398,0.99007225036621)
+    }
+    band(mut s,8,1650.0,0.84)
+    band(mut s,9,3250.0,0.66)
+    band(mut s,10,88.0,0.74)
+    let strength=s[640]/100.0
+    let flat=preset>=5
+    let lo:f64=1.7
+    let mid:f64=1.65
+    let hi:f64=1.35
+    if device==2 { lo= -0.9;mid=1.6;hi=1.2 }
+    if device==3 { lo=1.1;mid=0.85;hi=0.65 }
+    if device==4 { lo=1.4;mid=0.7;hi=0.95 }
+    if flat { lo=0.0;mid=0.0;hi=0.0 }
+    bell(mut s,0,96.0,0.69,(lo+s[643])*strength)
+    bell(mut s,1,2150.0,0.69,(mid+s[644])*strength)
+    bell(mut s,2,8600.0,0.69,(hi+s[645])*strength)
+    if device==1 && !flat { bell(mut s,3,330.0,0.85,-1.45*strength) } else { coeff(mut s,3,1.0,0.0,0.0,0.0,0.0) }
+    if flat {
+        for j in 4u64..8u64 { coeff(mut s,j,1.0,0.0,0.0,0.0,0.0) }
+    }
+    if preset==6 {
+        for j in 0..s[649].to_u64() {
+            let k=650+j*4
+            let hz=s[k+1]
+            let q=s[k+3]
+            let db=(s[k+2]*strength).min(9.0).max(-12.0)
+            if s[k]==0.0 { bell(mut s,56+j,hz,q,db) }
+            else {
+                let a=10.0f64.pow(db/40.0)
+                let w=6.283185307179586*hz/48000.0
+                let sign:f64=if s[k]==2.0 {1.0} else {-1.0}
+                let c=w.cos()*sign
+                let t=a.sqrt()*w.sin()/q
+                let u=a+1.0
+                let v=a-1.0
+                let z=1.0/(u-v*c+t)
+                coeff(mut s,56+j,a*(u+v*c+t)*z,-sign*2.0*a*(v+u*c)*z,a*(u+v*c-t)*z,sign*2.0*(v-u*c)*z,(u-v*c-t)*z)
+            }
+        }
+    }
+    if preset==0 {
+        bell(mut s,4,86.0,0.95,2.1*strength)
+        bell(mut s,5,260.0,0.91,-0.85*strength)
+        bell(mut s,6,2400.0,0.85,0.65*strength)
+        bell(mut s,7,8600.0,0.8,1.1*strength)
+    }
+    if preset==1 {
+        bell(mut s,4,115.0,0.85,-0.7*strength)
+        bell(mut s,5,310.0,1.0,-1.3*strength)
+        bell(mut s,6,2100.0,0.9,2.1*strength)
+        bell(mut s,7,6200.0,1.0,-0.6*strength)
+    }
+    if preset==2 {
+        bell(mut s,4,65.0,0.8,3.1*strength)
+        bell(mut s,5,125.0,1.0,0.8*strength)
+        bell(mut s,6,300.0,0.9,-1.2*strength)
+        bell(mut s,7,3400.0,0.75,0.5*strength)
+    }
+    if preset==3 {
+        bell(mut s,4,79.0,1.05,2.8*strength)
+        bell(mut s,5,235.0,0.9,-1.1*strength)
+        bell(mut s,6,1850.0,0.78,1.2*strength)
+        bell(mut s,7,6600.0,0.95,0.7*strength)
+    }
+    if preset==4 {
+        bell(mut s,4,100.0,0.83,-1.4*strength)
+        bell(mut s,5,360.0,0.85,-0.8*strength)
+        bell(mut s,6,2600.0,1.0,2.2*strength)
+        bell(mut s,7,5800.0,1.0,0.9*strength)
+    }
+}
+test "filter impulse" {
+ let s=[0.0f64;704]
+ tune(mut s,4,0)
+ assert filter(mut s,0,0,1.0)>0.0
+}
+test "strength reaches preset bands" {
+    let s=[0.0f64;704]
+    s[640]=100.0
+    tune(mut s,4,2)
+    let old=s[36]
+    s[640]=200.0
+    tune(mut s,4,2)
+    assert s[36]>old
+}

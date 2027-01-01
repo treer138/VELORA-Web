@@ -1,3 +1,7 @@
+# Blood 4.0 · Web Beta 3
+
+Run blood check and blood test --engine vm in core with Blood 0.0.30. Build with blood build core --release --opt 3 --lto full --target wasm32-unknown-unknown --emit cdylib -o ../blood4.wasm. Use Clang 18 and wasm-ld. From the repository root run node dsp/embed4.cjs and node dsp/test4.cjs. The C sources and scripts below are retained as 3.0 references only.
+
 # Blood 3.0 web adapter
 
 The C headers come from the public VELORA desktop 1.0.0-beta.1 source. The host supplies stereo PCM at 48 kHz. One instance per AudioWorklet holds the processing state and the 144-frame delay. The dry path uses the same delay. Math imports use JS Math and memcmp compares the custom EQ bytes. No network imports.

@@ -1,4 +1,4 @@
-# VELORA Web Beta 2 · 배포 자료와 출처
+# VELORA Web Beta 3 · 배포 자료와 출처
 
 ## 무엇이 바뀌었나요?
 
@@ -12,7 +12,7 @@
 
 ## 현재 설치 ZIP
 
-- 공개 VELORA 데스크톱판 1.0.0-beta.1의 [엔진 헤더](dsp/engine)를 그대로 사용하고 [웹 어댑터](dsp/bridge.c)로 연결했습니다. [Apache License 2.0 전문](extension/LICENSE-DSP.txt) · [기존 고지](dsp/UPSTREAM.md) · [빌드와 검증](dsp/README.md)
+- [Blood 4.0 소스](dsp/core)를 WebAssembly로 빌드했습니다. [빌드 및 검증](dsp/README.md) · [사용 조건](extension/LICENSE-DSP.txt) · [도구 고지](extension/Blood-NOTICES.md)
 - 48 kHz K 가중 계수와 필터 설계의 참고 자료는 [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770)과 [Audio EQ Cookbook](https://www.w3.org/TR/audio-eq-cookbook/)입니다. 자동 음량 보상은 방송용 LUFS 측정기가 아닙니다.
 - 예시 화면과 홈페이지 그래프에는 합성 신호를 사용했습니다. 음원과 오디오 드라이버는 배포하지 않습니다. 기기와 서비스 이름은 호환성 설명용입니다.
 - 사용자 EQ를 불러오면 필터 값이 브라우저에 저장됩니다. 내보낸 프리셋을 공유할 때는 원본 자료의 이용 조건을 확인하세요.

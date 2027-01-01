@@ -1,0 +1,162 @@
+namespace core
+// One stereo stream per zero-initialized state. Settings are immutable within a stream.
+fn measure(mut s:[f64]) {
+    let a=s[150]/480.0
+    let b=s[151]/480.0
+    s[150]=0.0
+    s[151]=0.0
+    s[152]=0.0
+    if a>1e-7 && b>1e-9 {
+        s[155]=0.0
+        let alpha:f64=if s[153]>0.0 {0.022} else {1.0}
+        s[153]+=alpha*(a-s[153])
+        s[154]+=alpha*(b-s[154])
+        s[141]=(s[153]/s[154]).sqrt().min(1.995262).max(0.354813)
+    } else {
+        s[155]+=1.0
+        if s[155]>=35.0 { s[141]=1.0; s[153]=0.0; s[154]=0.0 }
+    }
+}
+fn render(mut audio:[f32],mut s:[f64],device:i32,preset:i32) -> i32 {
+    if s.len()!=704 || audio.len()%2!=0 || device<1 || device>4 || preset<0 || preset>6 { return -1 }
+    if s[143]==0.0 { tune(mut s,device,preset) }
+    if s[143]!=device.to_f64() || s[144]!=preset.to_f64() { return -2 }
+    let strength=s[640]/100.0
+    let automatic=s[642]!=0.0 && strength>0.0
+    let preamp:f64=if strength>0.0 && preset==6 {s[648]} else {0.0}
+    let trim=10.0f64.pow((s[646]+preamp)/20.0)
+    let mask=s[641].to_u64()
+    let drive:f64=if device==2 {0.32} else {0.15}
+    let pos=s[170].to_u64()
+    let group=s[171].to_u64()
+    let history=s[172]
+    let limit=s[142]
+    for frame in 0..audio.len()/2 {
+        let i=frame*2
+        let l=audio[i].to_f64()
+        let r=audio[i+1].to_f64()
+        if !(l>= -16.0 && l<=16.0) { l=0.0 }
+        if !(r>= -16.0 && r<=16.0) { r=0.0 }
+        let refPower=meter(mut s,11,l,r)
+        s[150]+=refPower
+        if strength>0.0 {
+            l=filter(mut s,0,0,l)
+            r=filter(mut s,0,1,r)
+            l=filter(mut s,1,0,l)
+            r=filter(mut s,1,1,r)
+            l=filter(mut s,2,0,l)
+            r=filter(mut s,2,1,r)
+            l=filter(mut s,3,0,l)
+            r=filter(mut s,3,1,r)
+            l=filter(mut s,4,0,l)
+            r=filter(mut s,4,1,r)
+            l=filter(mut s,5,0,l)
+            r=filter(mut s,5,1,r)
+            l=filter(mut s,6,0,l)
+            r=filter(mut s,6,1,r)
+            l=filter(mut s,7,0,l)
+            r=filter(mut s,7,1,r)
+            if preset==6 {
+                for j in 0..s[649].to_u64() {
+                    l=filter(mut s,56+j,0,l)
+                    r=filter(mut s,56+j,1,r)
+                }
+            }
+            s[156]+=0.018*(l-s[156])
+            s[157]+=0.018*(r-s[157])
+            let bass=s[156].abs().max(s[157].abs())
+            let rate:f64=if bass>s[158] {0.01} else {0.0003}
+            s[158]+=rate*(bass-s[158])
+            let amount=if preset==5 {0.0} else {strength*drive/(1.0+6.0*s[158])}
+            l+=amount*((4.0*s[156]).tanh()*0.25-s[156])
+            r+=amount*((4.0*s[157]).tanh()*0.25-s[157])
+            if device>=3 && preset!=5 {
+                s[159]+=0.085*((l-r)*0.5-s[159])
+                l-=0.14*strength*s[159]
+                r+=0.14*strength*s[159]
+            }
+            let spread=(l-r)*0.5*s[647]*0.01*strength
+            l+=spread
+            r-=spread
+            let m=(l+r)*0.5
+            let d=(l-r)*0.5
+            s[160]=(s[160]+1.0/1440.0).min(strength)
+            s[161]+=0.0385*(d-s[161])
+            let tm=filter(mut s,9,0,m)
+            let td=filter(mut s,9,1,d)
+            let b=filter(mut s,10,0,m)
+            let attack=onset(mut s,166,b)
+            let u=b/(0.018+s[167]*2.4)
+            let texture=b*(0.26*attack+0.16*u*u/(1.0+u*u))
+            let p=filter(mut s,8,0,m)
+            let q=filter(mut s,8,1,d)
+            s[168]+=0.001*(p*p-s[168])
+            s[169]+=0.001*(q*q-s[169])
+            let focus=s[168]/(1e-7+s[168]+3.0*s[169])
+            let center:f64=0.0
+            let side:f64=0.0
+            if preset!=5 {
+                if (mask & 1)!=0 { side+=0.23*(d-s[161]) }
+                if (mask & 2)!=0 {
+                    center+=0.24*tm*onset(mut s,162,tm)
+                    side+=0.42*td*onset(mut s,164,td)
+                }
+                if (mask & 4)!=0 { center+=texture }
+                if (mask & 8)!=0 { center+=0.2*focus*p }
+            }
+            center*=s[160]
+            side*=s[160]
+            l+=center+side
+            r+=center-side
+        }
+        let wetPower=meter(mut s,13,l,r)
+        s[151]+=wetPower
+        s[152]+=1.0
+        if s[152]==480.0 { measure(mut s) }
+        if !automatic { s[141]=1.0 }
+        let speed:f64=if s[141]<s[140] {0.00026} else {0.000069}
+        s[140]+=speed*(s[141]-s[140])
+        l*=s[140]*trim
+        r*=s[140]*trim
+        // 144 frames lookahead. Ten groups cover wraparound of the delay line.
+        if pos%16==0 {
+            group=(group+1)%10
+            s[180+group]=0.0
+            // Nine closed groups cannot change until the next 16-frame boundary.
+            history=0.001
+            for j in 180u64..190u64 { if s[j]>history { history=s[j] } }
+        }
+        let k=200+pos*2
+        let a=s[k]
+        let b=s[k+1]
+        s[k]=l
+        s[k+1]=r
+        pos=(pos+1)%144
+        let fresh=larger(l.abs(),r.abs())
+        if fresh>s[180+group] { s[180+group]=fresh }
+        let current=larger(a.abs(),b.abs())
+        let peak=larger(larger(history,s[180+group]),current)
+        let goal:f64=if peak>0.96 {0.96/peak} else {1.0}
+        if goal!=limit {
+            let release:f64=if goal<limit {0.06} else {0.00025}
+            limit+=release*(goal-limit)
+        }
+        if current>0.96 { limit=limit.min(0.96/current) }
+        audio[i]=(a*limit).to_f32()
+        audio[i+1]=(b*limit).to_f32()
+    }
+    s[170]=pos.to_f64()
+    s[171]=group.to_f64()
+    s[172]=history
+    s[142]=limit
+    1
+}
+@inline(always) fn larger(a:f64,b:f64) -> f64 { if a>b {a} else {b} }
+test "impulse delay" {
+    let a=[0.0f32;300]
+    let s=[0.0f64;1472]
+    a[0]=0.25
+    assert process(mut a,mut s,1,5)==1
+    assert a[286]==0.0
+    assert a[288]==0.25
+}

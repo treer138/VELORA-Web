@@ -1,4 +1,4 @@
-VELORA Web Beta 2 · Blood 3.0
+VELORA Web Beta 3 · Blood 4.0
 
 1. 설치 ZIP을 풀고 manifest.json이 바로 보이는 폴더를 보관하세요.
 2. Chrome과 ego lite는 chrome://extensions/ 에서, Edge는 edge://extensions/ 에서 개발자 모드를 켜고 압축해제된 확장 프로그램 로드를 누릅니다. 위 폴더를 선택하세요.
