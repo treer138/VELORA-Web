@@ -1,0 +1,44 @@
+{
+  "name": "VELORA Web",
+  "description": "원하는 탭에서 자동으로 소리를 보정하고 저음, 중음, 고음을 취향에 맞게 조절하세요.",
+  "version": "2.1.2",
+  "version_name": "1.0.0-beta.1",
+  "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvLS0JNfOfPSDwlZ3MarYBcC7FPrHpvvKxioDsatN+jPFX6UwCGwmyUkNrL9tdlIqjhrHYVZmvUt5uMmq6bslY6o4T6nKfJUNxLNdme+hjnKNGZCa5NPLadSCjZGO74s9ORFfmMVb+qVFP+B2mMI5g+jZ8LesGp56dpX3tGdIb3eW3kLGZMMnsv2iXwUGY1LLiAvxoseJaJXZkOvuRIqtCqvId8Mu1HXF9PZeLEf408kA5ebB5ZIpNkcrzdB93sadzRjQmES2fomdqFniDBj4v1PhkZn1Rx9M9+JXA2UBpwMrsOLchPEESq2EfNLD/dXP4rSyl0tA/Nmlh7+GoC0lXwIDAQAB",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "alarms"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VELORA Web"
+  },
+  "icons": {
+    "16": "mark-16.png",
+    "32": "mark-32.png",
+    "48": "mark-48.png",
+    "128": "mark-128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "https://*/*"
+      ],
+      "resources": [
+        "sound-worklet.js"
+      ],
+      "use_dynamic_url": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

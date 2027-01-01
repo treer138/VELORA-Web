@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>VELORA Web</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<script defer src="sites.js"></script><script defer src="popup.js"></script>
+</head><body>
+<main class="velora">
+<header><img src="mark-48.png" width="32" height="32" alt=""><div class="word">VELORA <i>Web</i></div><a id="new" href="https://velora-audio.afoothaven64.chatgpt.site/#ai" target="_blank" rel="noreferrer" hidden>업데이트</a>
+<button id="about" aria-expanded="false" aria-controls="extras" aria-label="버전 정보와 업데이트 알림">Beta 1</button></header>
+<section id="extras" hidden>
+<label class="toggle">새 버전 알림<input type="checkbox" id="notify"></label>
+<p id="news" role="status">켜면 하루에 한 번 벨로라 홈페이지에서 버전만 확인합니다.</p>
+<a href="listen.html" target="_blank" rel="noreferrer">내 음악으로 블라인드 비교</a></section>
+<div class="compare">
+ <div class="top"><span id="site">현재 탭</span></div>
+ <div class="modes"><button id="a" disabled aria-pressed="false">원음</button><button id="b" disabled aria-pressed="false">자동 보정</button></div>
+ <p id="status" role="status">재생 상태 확인 중</p>
+ <span id="profile"></span>
+</div>
+<section class="devices">
+<div class="toggle">이퀄라이저<button id="reset" disabled>초기화</button></div>
+<label class="band">저음<input id="low" type="range" min="-3" max="3" step="0.5" value="0" disabled><output for="low"></output></label>
+<label class="band">중음<input id="mid" type="range" min="-3" max="3" step="0.5" value="0" disabled><output for="mid"></output></label>
+<label class="band">고음<input id="high" type="range" min="-3" max="3" step="0.5" value="0" disabled><output for="high"></output></label>
+</section>
+<section class="prefs">
+<label class="toggle">이 사이트에서 자동 시작<input type="checkbox" id="siteAuto" disabled></label>
+<p id="siteHint"></p>
+</section>
+<div role="alert" id="error"></div>
+</main></body></html>

@@ -1,0 +1,15 @@
+Headphone crossfeed data attribution
+
+Bill Gardner and Keith Martin
+HRTF Measurements of a KEMAR Dummy-Head Microphone
+MIT Media Laboratory, 1994
+https://sound.media.mit.edu/resources/KEMAR.html
+
+Copyright 1994 by the MIT Media Laboratory.
+Use is free with attribution to the authors for research or commercial applications.
+
+VELORA Audio uses derived 80-tap interaural filters. The source is the 44.1 kHz
+diffuse-field equalized measurement at 0 degrees elevation, 20, 30, 45 and 60 degrees azimuth
+(elev0/H0e020a.wav, H0e030a.wav, H0e045a.wav, H0e060a.wav). The far-ear transfer was divided by the regularized
+near-ear transfer, band limited, tapered and normalized. No individualized
+measurements or endorsements are implied.

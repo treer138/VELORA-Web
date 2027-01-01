@@ -1,0 +1,6 @@
+내 PC의 VELORA Web Beta 1 브라우저 확장 설치를 도와줘. 사용할 브라우저와 ZIP 위치가 불확실하면 먼저 물어봐. 이 지시문이 있는 폴더에 manifest.json이 있으면 그 폴더를 사용해. ZIP이 없을 때만 https://github.com/treer138/VELORA-Web/releases/tag/v1.0.0-beta.1 의 VELORA-Web-1.0.0-beta.1.zip을 받아 줘. 별도 앱, 드라이버, 관리자 권한은 필요 없어.
+
+1. manifest.json의 이름이 VELORA Web, version이 2.1.2, version_name이 1.0.0-beta.1, Manifest V3인지 확인해. 기본 권한은 storage, activeTab, scripting, alarms이고 선택 사이트 권한은 https://*/*야. 다르면 멈추고 알려 줘.
+2. 기존 VELORA Audio 또는 VELORA Web이 있다면 삭제하거나 중복 설치하지 마. 내부 version이 2.1.2 이상이면 그대로 두고, 이전 버전은 사용자에게 확인한 뒤 기존 경로를 백업하고 같은 위치에서 갱신해 줘.
+3. 새 설치는 계속 보관할 위치에 압축을 풀어 줘. Chrome과 ego lite는 chrome://extensions, Edge는 edge://extensions에서 개발자 모드를 켜고 압축해제된 확장 프로그램 로드로 manifest.json이 바로 보이는 폴더를 선택해 줘. 직접 조작할 수 없으면 내가 누를 버튼과 폴더 전체 경로를 알려 줘.
+4. 확장 이름과 버전을 확인하고 HTTPS 재생 탭에서 자동 보정과 원음을 전환하는 법을 알려 줘. 사이트별 자동 시작과 업데이트 알림은 내가 원할 때만 켜 줘. 확인하지 못한 단계는 구분해서 알려 줘.
